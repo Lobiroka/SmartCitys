@@ -1,0 +1,31 @@
+appId: com.darkartsbm.smartcitys
+name: Abrir lista de ocorrencias e confirmar destino
+---
+# O mapa pode mudar a hierarquia sem que o toque tenha aberto a aba.
+# Repetir apenas a navegacao, com limite e evidencia; nunca repetir o teste inteiro.
+- evalScript: ${output.occurrenceNavigationAttempts = 0}
+- repeat:
+    times: 3
+    while:
+      notVisible:
+        id: occurrence-search-input
+    commands:
+      - evalScript: ${output.occurrenceNavigationAttempts = output.occurrenceNavigationAttempts + 1}
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - tapOn:
+          id: tab-occurrences
+          retryTapIfNoChange: true
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - runFlow:
+          when:
+            true: ${output.occurrenceNavigationAttempts > 1}
+          commands:
+            - takeScreenshot: occurrences-navigation-attempt-${output.occurrenceNavigationAttempts}
+- extendedWaitUntil:
+    visible:
+      id: occurrence-search-input
+    timeout: 30000
+- assertVisible:
+    id: occurrence-create-button
