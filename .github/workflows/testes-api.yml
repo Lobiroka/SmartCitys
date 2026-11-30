@@ -8,6 +8,10 @@ on:
     branches:
       - main
     paths:
+      - 'apps/mobile/**'
+      - 'apps/backend/**'
+      - 'package.json'
+      - 'package-lock.json'
       - '.maestro/**'
       - '.github/scripts/e3-fixture.cjs'
       - '.github/scripts/tests/e3-fixture.test.cjs'
