@@ -1,8 +1,8 @@
 appId: com.darkartsbm.smartcitys
 name: Registrar ocorrência e confirmar retorno à lista
 ---
-- tapOn:
-    id: "tab-occurrences"
+# O login pode exibir a Home antes de a transição terminar.
+- runFlow: open-occurrences.yaml
 - extendedWaitUntil:
     visible:
       id: "occurrence-create-button"
@@ -102,8 +102,7 @@ name: Registrar ocorrência e confirmar retorno à lista
     notVisible:
       id: "occurrence-save-button"
     timeout: 60000
-- tapOn:
-    id: "tab-occurrences"
+- runFlow: open-occurrences.yaml
 - extendedWaitUntil:
     visible: "${E2E_TITLE}"
     timeout: 60000

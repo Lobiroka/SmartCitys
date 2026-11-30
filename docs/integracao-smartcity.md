@@ -1,14 +1,17 @@
 # Integração das telas SmartCity na main
 
-Base: `62aaa91`. Alterações em branch local de integração.
-Este registro separa a validação da main das funcionalidades propostas. As alterações mobile, backend e autenticação foram aplicadas para revisão nesta
-branch local após a validação da base. Não houve publicação nem merge remoto.
+Base original: `62aaa91`, atualizada com a main até `c7c4e5b`.
+Este registro descreve o código preparado para integração. O APK distribuído
+continua na versão 1.0.2 anterior à camada ETL; publicação de serviços e
+configuração dos bancos externos permanecem pendentes. Consulte também
+[Lightsail](../pipelines/recife/LIGHTSAIL.md) e o
+[ensaio de memória](../pipelines/recife/BENCHMARK.md).
 
 ## Escopo e contratos preservados
 
 A integração adapta as telas do checkout antigo à main, arquivo por arquivo.
 Mantém Expo SDK 57, APK development/preview, pacote
-`com.darkartsbm.smartcitys`, versão 1.0.1 e scheme `wb`. O destino não usa Expo Go,
+`com.darkartsbm.smartcitys`, versão 1.0.2 e scheme `wb`. O destino não usa Expo Go,
 servidor de demonstração, dados locais simulados ou login alternativo. Não copia
 o `preview`, dependências SDK 58, configurações nativas ou lockfile antigos.
 
@@ -46,7 +49,7 @@ Metrics/Gateway → app Android.**
 
 Snapshots bronze, identificadores e upserts evitam duplicação em reexecuções.
 A transformação valida contagens, códigos e geometrias; publicação transacional
-preserva a versão anterior em caso de falha. Prefect define tarefas, tentativas
+preserva a versão anterior de cada publicação em caso de falha. Indicadores/limites e SGB têm transações separadas; uma falha SGB não desfaz indicadores já publicados. Prefect define tarefas, tentativas
 e o agendamento de `serve_etl.py`, configurado por `ETL_CRON`/`ETL_TIMEZONE`.
 A existência do código de agendamento não comprova um runner ativo em produção.
 Credenciais ficam fora do código, em configuração externa centralizada; não são
