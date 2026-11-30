@@ -39,6 +39,13 @@ antes de revogar/limpar no logout. Não muda PKCE, armazenamento ou política de
 
 ## Dados públicos e pipeline
 
+Os mapas do formulário e dos cartões são prévias: os gestos verticais rolam a
+tela, preservando o acesso aos campos, erros e Salvar. O botão Ver Recife e a
+legenda continuam disponíveis; a exploração por gestos fica no mapa da Home.
+Na regressão 46528990012, os mapas inline interativos capturavam o arraste e
+impediam alcançar Salvar e a mensagem de acesso negado. A correção está na
+superfície do mapa, mantendo os testes de rolagem e autorização.
+
 A pipeline Python está versionada em [pipelines/recife](../pipelines/recife/README.md),
 adaptada do projeto `ETL-Data-Orchestration`. Contém
 `orchestrate_prefect.py`, `orchestrate_inundation.py`, `run_etl.py` e

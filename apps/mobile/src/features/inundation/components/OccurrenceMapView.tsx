@@ -27,13 +27,17 @@ function MapViewport({ coordinates, title, layer, enabled }: {
 }) {
     const [region, setRegion] = useState(() => regionFor(coordinates));
     return <View style={styles.container}>
-        <MapView testID="occurrence-map" accessibilityLabel={`Mapa: ${title}`}
-            style={styles.map} region={region} onRegionChangeComplete={setRegion}
-            showsMyLocationButton={false} toolbarEnabled={false}>
-            {enabled && <InundationPolygons layer={layer} region={region} />}
-            {coordinates && <Marker testID="occurrence-map-marker"
-                coordinate={{latitude:coordinates.latitude,longitude:coordinates.longitude}} title={title} />}
-        </MapView>
+        {/* A previa preserva a rolagem do formulario/lista; explorar no mapa da Home. */}
+        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+            <MapView testID="occurrence-map" accessibilityLabel={`Mapa: ${title}`}
+                style={styles.map} region={region} onRegionChangeComplete={setRegion}
+                scrollEnabled={false} zoomEnabled={false} rotateEnabled={false} pitchEnabled={false}
+                showsMyLocationButton={false} toolbarEnabled={false}>
+                {enabled && <InundationPolygons layer={layer} region={region} />}
+                {coordinates && <Marker testID="occurrence-map-marker"
+                    coordinate={{latitude:coordinates.latitude,longitude:coordinates.longitude}} title={title} />}
+            </MapView>
+        </View>
         <Pressable accessibilityRole="button" style={styles.overview}
             onPress={() => setRegion(regionFor(null))}><Text style={styles.overviewText}>Ver Recife</Text></Pressable>
     </View>;
