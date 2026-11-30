@@ -350,3 +350,15 @@ bash -n .github/scripts/run-e2e.sh
 ```
 
 A execução integrada dos casos novos ainda precisa ser registrada na regressão.
+
+### Navegacao para Ocorrencias na regressao
+
+A execucao 46444023430 encontrou `tab-occurrences`, tocou nele e considerou a
+mudanca da hierarquia suficiente, mas a captura final ainda mostrava a Home.
+`retryTapIfNoChange` sozinho nao confirma o destino quando o mapa continua
+atualizando. O subflow `flows/open-occurrences.yaml` confirma o campo de busca
+na lista e o botao de nova ocorrencia, com no maximo tres tentativas apenas da
+navegacao. Tentativas adicionais geram capturas e ficam no trace Maestro; se o
+destino nao aparecer, a assercao final falha. Login, criacao e validacoes negativas
+nao sao repetidos para esconder defeitos. Classificacao: sincronizacao da TAS;
+se houver falha equivalente no uso manual, investigar tambem o produto.

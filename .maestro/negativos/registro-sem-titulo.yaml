@@ -2,11 +2,7 @@ appId: com.darkartsbm.smartcitys
 name: E3 - rejeitar registro sem título obrigatório
 ---
 - runFlow: subflows/autenticar.yaml
-- waitForAnimationToEnd:
-    timeout: 5000
-- tapOn:
-    id: tab-occurrences
-    retryTapIfNoChange: true
+- runFlow: ../flows/open-occurrences.yaml
 - extendedWaitUntil:
     visible:
       id: occurrence-create-button
@@ -43,11 +39,7 @@ name: E3 - rejeitar registro sem título obrigatório
 - takeScreenshot: e3-titulo-obrigatorio
 - back
 # Aguarda a navegação antes de tocar na aba; um toque durante a transição pode ser ignorado.
-- waitForAnimationToEnd:
-    timeout: 5000
-- tapOn:
-    id: tab-occurrences
-    retryTapIfNoChange: true
+- runFlow: ../flows/open-occurrences.yaml
 - extendedWaitUntil:
     visible:
       id: occurrence-search-input
