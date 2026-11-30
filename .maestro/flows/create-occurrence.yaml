@@ -1,8 +1,12 @@
 appId: com.darkartsbm.smartcitys
 name: Registrar ocorrência e confirmar retorno à lista
 ---
+# O login pode exibir a Home antes de a transição terminar.
+- waitForAnimationToEnd:
+    timeout: 5000
 - tapOn:
     id: "tab-occurrences"
+    retryTapIfNoChange: true
 - extendedWaitUntil:
     visible:
       id: "occurrence-create-button"
@@ -98,8 +102,11 @@ name: Registrar ocorrência e confirmar retorno à lista
     notVisible:
       id: "occurrence-save-button"
     timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 5000
 - tapOn:
     id: "tab-occurrences"
+    retryTapIfNoChange: true
 - extendedWaitUntil:
     visible: "${E2E_TITLE}"
     timeout: 60000
