@@ -1,0 +1,59 @@
+name: ETL Recife
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'pipelines/recife/**'
+      - 'scripts/etl-benchmark*'
+      - '.github/workflows/etl.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'pipelines/recife/**'
+      - 'scripts/etl-benchmark*'
+      - '.github/workflows/etl.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: etl-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  etl:
+    name: ETL e Compose
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar coletor e script de operacao
+        run: |
+          node --check scripts/etl-benchmark.mjs
+          node --test scripts/etl-benchmark-metrics.test.mjs
+          bash -n pipelines/recife/lightsail.sh
+      - name: Validar Compose com valores publicos de exemplo
+        env:
+          ETL_ENV_FILE: ${{ github.workspace }}/pipelines/recife/sample.lightsail.env
+        run: |
+          docker compose --env-file /dev/null -f pipelines/recife/compose.benchmark.yml config --quiet
+          docker compose --env-file /dev/null -f pipelines/recife/compose.lightsail.yml config --quiet
+      - name: Construir ambiente Python e Spark
+        run: docker build -t smartcitys-etl-tests pipelines/recife
+      - name: Testar pipeline sem rede nem bancos compartilhados
+        run: |
+          docker run --rm --network none --hostname localhost --cpus 2 --memory 2g --memory-swap 2g \
+            --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --tmpfs /tmp:size=512m,mode=1777 \
+            --tmpfs /home/etl/.prefect:size=64m,uid=10001,gid=10001 \
+            -e PYTHONPATH=/app -e PYTHON_DOTENV_DISABLED=1 \
+            -e SPARK_LOCAL_IP=127.0.0.1 \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/pipelines/recife/tests,target=/tests,readonly" \
+            smartcitys-etl-tests python -m unittest discover -s /tests -v

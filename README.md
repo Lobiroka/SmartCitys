@@ -14,6 +14,34 @@ Aceite final em 24/11/2026: **APK preview 1.0.2, três etapas aprovadas, sem Met
 
 Aplicativo mobile para registro e acompanhamento de ocorrências urbanas, com mapa, autenticação Keycloak e acesso para cidadãos e gestores. O monorepo reúne o aplicativo React Native/Expo e os serviços Express da API.
 
+## Dashboard, camada de inundação e ETL
+
+O código inclui Dashboard por bairro, mapas nas ocorrências e a camada histórica
+de suscetibilidade à inundação do SGB. A integração usa os dados públicos do
+IBGE/Prefeitura/SGB, MongoDB bronze, Spark e PostgreSQL/Neon prata, consultados
+pela API Metrics. O aplicativo acessa somente a API autenticada.
+
+**Integração no Git não é publicação:** o APK preview 1.0.2 e os serviços já
+publicados continuam sendo a entrega anterior. A ETL, os novos endpoints e as
+telas precisam de ativação e validação na infraestrutura antes da distribuição.
+Sem conexão/carga ETL, as novas consultas retornam indisponibilidade; login,
+CRUD e mapa base preservam seus contratos. O OTA automático pausa quando há
+mudanças de backend/configuração; não atualizar sua base antes da homologação.
+
+- [Pipeline e contratos bronze/prata](pipelines/recife/README.md).
+- [Compose e operação no Lightsail](pipelines/recife/LIGHTSAIL.md), usando MongoDB
+  e Neon externos. A instância de 2 GB que já executa Keycloak não foi homologada
+  para compartilhar a ETL; o ensaio de uma stack exclusiva concluiu com pouca folga.
+- [Ensaio de memória com bancos descartáveis](pipelines/recife/BENCHMARK.md):
+  `npm.cmd run etl:benchmark` na raiz.
+- [Registro de integração](docs/integracao-smartcity.md) e
+  [novos contratos Metrics](apps/backend/metrics-service/README.md).
+
+Ordem de ativação: provisionar/configurar o executor, validar a primeira carga,
+publicar Metrics com `DATABASE_URL_ETL` somente de leitura, testar a API e a
+jornada mobile e então distribuir um APK atualizado. Guia e exemplos não contêm
+credenciais. Não há migration do Demand/RDS nesta integração.
+
 ## Vídeo demonstrativo
 
 [Assistir ou baixar o screencast do SmartCitys](docs/screencast-smartcitys-integrado.mp4) — 2min46s, Full HD, com legendas e sem áudio.
