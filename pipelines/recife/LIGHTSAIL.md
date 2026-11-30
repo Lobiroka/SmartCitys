@@ -1,10 +1,11 @@
-# ETL na mesma instancia Lightsail do Keycloak
+# ETL em uma instancia Lightsail
 
 ## Estado e capacidade
 
-Configuracao preparada; **nao implantada nem homologada no servidor**. Base:
-branch `etl-mapa-de-calor` da PR #48. A API e o APK precisam dessa integracao
-publicada para consumir a camada; criar este Compose nao integra a PR.
+Configuracao preparada; **nao implantada nem homologada no servidor**. O Compose
+pode executar em instancia exclusiva, opcao recomendada, ou em host compartilhado
+com capacidade verificada. A API e o APK precisam da integracao publicada para
+consumir a camada; versionar o Compose nao inicia servicos.
 
 A instancia informada tem **2 GiB RAM, 2 vCPUs e 60 GB SSD** e ja executa
 Keycloak. Nao iniciar esta stack nela no tamanho atual. Os limites iniciais da
