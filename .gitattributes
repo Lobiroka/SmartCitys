@@ -1,2 +1,3 @@
 .github/scripts/*.sh text eol=lf
 .githooks/* text eol=lf
+pipelines/recife/*.sh text eol=lf

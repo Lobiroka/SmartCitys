@@ -19,6 +19,14 @@ transitivas não constituem um lock completo.
 
 ## Preparar e executar
 
+Para executar na mesma instancia Lightsail do Keycloak com MongoDB e Neon
+externos, use o [guia especifico](LIGHTSAIL.md) e `compose.lightsail.yml`, como
+projeto separado. A instancia atual de 2 GiB nao tem capacidade para os limites
+iniciais desta stack; o helper verifica memoria antes de iniciar.
+Para avaliar uma instancia exclusiva de 2 GB antes da contratacao, seguir o
+[ensaio de memoria com bancos descartaveis](BENCHMARK.md): `npm run etl:benchmark`
+na raiz. O ensaio nao modifica os limites da implantacao nem acessa bancos cloud.
+
 Use Python 3.12 e Java 17, versões do ambiente validado. Requer MongoDB
 autenticado e PostgreSQL/Neon provisionados em ambiente autorizado. Execute nesta pasta:
 
@@ -69,6 +77,10 @@ secret manager e operação Mongo Atlas/Neon/Prefect em nuvem são ativação se
 coordenada pelo responsável; os comandos acima não publicam a infraestrutura.
 
 ## Executar com o backend no Docker Compose
+
+Esta alternativa combina ETL e backend no mesmo host. Para o Lightsail que ja
+executa Keycloak, usar a [stack independente](LIGHTSAIL.md): a API continua em
+seu servidor atual e nao participa do Compose do Lightsail.
 
 O arquivo [`apps/backend/compose.etl.yml`](../../apps/backend/compose.etl.yml)
 complementa o Compose do backend, com o perfil opcional `etl`. São dois

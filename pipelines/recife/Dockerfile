@@ -24,7 +24,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY --chown=etl:etl src/*.py ./src/
 COPY --chown=etl:etl orchestrate_prefect.py orchestrate_inundation.py run_etl.py serve_etl.py ./
 COPY --chown=etl:etl docker-entrypoint.sh ./
-RUN chmod 755 docker-entrypoint.sh
+# Tambem protege copias manuais feitas em checkouts Windows com CRLF.
+RUN sed -i 's/\r$//' docker-entrypoint.sh && chmod 755 docker-entrypoint.sh
 
 USER etl
 ENTRYPOINT ["/app/docker-entrypoint.sh"]
