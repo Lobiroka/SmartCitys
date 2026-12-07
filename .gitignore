@@ -55,7 +55,6 @@ AGENTS.md
 # generated native folders
 /ios
 /android
-/docs/*
 !/docs/README.md
 !/docs/SmartCitys-1.0.2.apk
 !/docs/tas.md
